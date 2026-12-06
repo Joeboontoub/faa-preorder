@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Shared tokens for the order and admin pages; the 3D hall has its own sheet (hall.css). */
+@theme {
+  --font-serif: var(--font-newsreader), var(--font-serif-thai), Georgia, serif;
+  --font-mono: var(--font-dm-mono), var(--font-plex-thai), ui-monospace, monospace;
+  --font-cond: var(--font-oswald), var(--font-kanit), "Arial Narrow", sans-serif;
+
+  --color-wall: #2c2933;
+  --color-page: #231f29;
+  --color-band: #2a2631;
+  --color-drawer: #34303d;
+  --color-ink: #f2ece2;
+  --color-chip: #f3b562;
+  --color-chip-ink: #1f1d24;
+  --color-mat: #b8893e;
+}

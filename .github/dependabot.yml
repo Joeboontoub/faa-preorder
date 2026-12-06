@@ -1,0 +1,45 @@
+# Weekly update pull requests for npm packages (site, rules tests, Worker) and for the
+# GitHub Actions used in CI. Security fixes are opened as soon as an advisory is published.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet. Remove this once it does.
+      - dependency-name: typescript
+        versions: [">=7"]
+      # Types must match the Node.js version the project runs on (24). Raise both together.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+
+  - package-ecosystem: npm
+    directory: /tests
+    schedule:
+      interval: weekly
+    groups:
+      tests:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
+
+  - package-ecosystem: npm
+    directory: /worker
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore

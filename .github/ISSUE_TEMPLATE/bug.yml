@@ -1,0 +1,62 @@
+name: แจ้งปัญหา / Bug report
+description: เว็บแสดงผลผิดหรือทำงานไม่ถูกต้อง / Something on the site looks or works wrong
+title: "Fix: <English> / แก้: <ไทย>"
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        กรอกเป็นภาษาไทยหรืออังกฤษก็ได้ ผู้ดูแลจะเติมอีกภาษาให้
+        Write in Thai or English; the maintainer will add the other language.
+
+        ⚠️ ห้ามใส่รหัสผ่าน token หรือข้อมูลส่วนตัวของลูกค้า / Do not include passwords, tokens or customers' personal data.
+        ช่องโหว่ด้านความปลอดภัยให้แจ้งตาม SECURITY.md / Report security issues as described in SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: เกิดอะไรขึ้น / What happened
+      description: สิ่งที่เห็น และสิ่งที่ควรเป็น / What you saw, and what you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: ขั้นตอนทำให้เกิด / Steps to reproduce
+      placeholder: |
+        1. เปิด / Open https://faa-preorder.web.app
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: หน้าไหน / Which page
+      multiple: true
+      options:
+        - ห้องเมนู 3D / 3D menu hall
+        - หน้าเมนูและตะกร้า / Item page and bag
+        - ประวัติการสั่ง / Order history
+        - หลังบ้าน / Admin
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: อุปกรณ์ / Device
+      multiple: true
+      options:
+        - มือถือ Android / Android phone
+        - iPhone
+        - แท็บเล็ต / Tablet
+        - คอมพิวเตอร์ / Desktop
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: เบราว์เซอร์ / Browser
+      placeholder: Chrome 140, Safari 19, LINE in-app browser, ...
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: ภาพหน้าจอ / Screenshots

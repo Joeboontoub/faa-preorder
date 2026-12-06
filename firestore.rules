@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// Faa Homemade pre-order. Customers are not signed in: they may only CREATE an order
+// and read one order by its random id (the id is their order code). Only admins
+// (a document in /admins/{uid}, created by hand in the console) see or change orders.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // Must match data/menu.json; tests/rules.test.mjs fails if they drift apart.
+    function menuIds() {
+      return ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21", "m22", "m23", "m24", "m25", "m26", "m27", "m28", "m29", "m30", "m31", "m32"];
+    }
+
+    // An order stores menu ids and quantities only. Prices are never taken from the
+    // browser: the admin page and the Worker price orders from the shop's own menu.
+    function validOrder(o) {
+      return o.keys().hasOnly(["items", "name", "phone", "note", "pickupAt", "status", "createdAt"])
+        && o.keys().hasAll(["items", "name", "phone", "note", "pickupAt", "status", "createdAt"])
+        && o.items is map
+        && o.items.size() >= 1 && o.items.size() <= 32
+        && o.items.keys().hasOnly(menuIds())
+        && o.items.values().hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20])
+        && o.name is string && o.name.size() >= 1 && o.name.size() <= 60
+        && o.phone is string && o.phone.matches("0[0-9]{8,9}")
+        && o.note is string && o.note.size() <= 300
+        && o.pickupAt is timestamp
+        && o.pickupAt > request.time
+        && o.pickupAt < request.time + duration.value(30, "d")
+        && o.status == "new"
+        && o.createdAt == request.time;
+    }
+
+    match /orders/{orderId} {
+      allow create: if validOrder(request.resource.data);
+      // Reading one order needs its 20-character random id, which only the customer has.
+      allow get: if true;
+      allow list: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"])
+        && request.resource.data.status in ["new", "preparing", "ready", "done", "cancelled"];
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

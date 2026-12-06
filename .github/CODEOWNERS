@@ -1,0 +1,10 @@
+# Who is asked to review each part of the repository.
+# The maintainer reviews everything; add teammates per path as the team grows, e.g.
+#   /data/menu.json   @Joeboontoub @content-teammate
+*                   @Joeboontoub
+
+# Changes here affect security or the release process.
+/.github/           @Joeboontoub
+/firestore.rules    @Joeboontoub
+/firebase.json      @Joeboontoub
+/worker/            @Joeboontoub
