@@ -8,9 +8,9 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-# Change these to your own Firebase project and site.
-FIREBASE_PROJECT_ID = "your-firebase-project"
-SITE_URL = "https://your-firebase-project.web.app"
-ALLOWED_ORIGINS = "https://your-firebase-project.web.app,https://your-firebase-project.firebaseapp.com,http://localhost:3000"
+# Forks: change these to your own Firebase project and site (add http://localhost:3000 to test locally).
+FIREBASE_PROJECT_ID = "faa-preorder"
+SITE_URL = "https://faa-preorder.web.app"
+ALLOWED_ORIGINS = "https://faa-preorder.web.app,https://faa-preorder.firebaseapp.com"
 FIRESTORE_API = "https://firestore.googleapis.com"
 TELEGRAM_API = "https://api.telegram.org"

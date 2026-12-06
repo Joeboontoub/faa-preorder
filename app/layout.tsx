@@ -18,8 +18,17 @@ const dmMono = DM_Mono({ variable: "--font-dm-mono", subsets: ["latin"], weight:
 const plexThai = IBM_Plex_Sans_Thai({ variable: "--font-plex-thai", subsets: ["thai"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
+  // Default Firebase Hosting URL for project "faa-preorder" (.firebaserc).
+  metadataBase: new URL("https://faa-preorder.web.app"),
   title: "ฟ้าโฮมเมด | สั่งแซนวิชล่วงหน้า",
   description: "แซนวิชโฮมเมด ขนมปังหวาน และเครื่องดื่ม เริ่มต้น 10 บาท เลือกเมนู เลือกวันและเวลารับ แล้วมารับได้เลย",
+  openGraph: {
+    title: "ฟ้าโฮมเมด — เดินชมเมนูแล้วสั่งล่วงหน้า",
+    description: "แซนวิชโฮมเมด ขนมปังหวาน และเครื่องดื่ม เริ่มต้น 10 บาท",
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+    locale: "th_TH",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#2C2933" };
