@@ -487,8 +487,10 @@ export class HallEngine {
         }
       }
       if (d.moved && !(this.glide && this.glide.end === "focus")) {
+        // Dragging pulls the corridor toward the hand, so the walk moves
+        // against the pointer delta (same feel on mouse and touch).
         const k = this.small ? 0.0042 : 0.0022;
-        this.target = d.t0 + (Math.abs(dx) > Math.abs(dy) ? dx : dy) * k;
+        this.target = d.t0 - (Math.abs(dx) > Math.abs(dy) ? dx : dy) * k;
       }
       this.ev.onPointer(e.clientX, e.clientY, "none");
       return;
