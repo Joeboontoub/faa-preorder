@@ -323,6 +323,7 @@ export default function Hall() {
             <Icon d={icons.right} size={20} />
           </button>
         </div>
+        <div className="h-controls">
         <p className="h-hint">
           {hint.map((t) => (
             <span key={t} className="h-mask">
@@ -333,6 +334,7 @@ export default function Hall() {
         <div className="h-toggle" role="group" aria-label="มุมมอง">
           <button data-on={shownView === "gallery"} onClick={toGallery}>GALLERY</button>
           <button data-on={shownView === "list"} onClick={toList}>LIST</button>
+        </div>
         </div>
         <div className="h-caption">
           <p className="h-kicker h-mask">
