@@ -1,0 +1,44 @@
+MIT License
+
+Copyright (c) 2026 Joeboontoub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+Not covered by this license / ไม่อยู่ภายใต้สัญญาอนุญาตนี้
+
+The MIT License above covers the source code only. It does NOT cover the
+shop's brand and content, which belong to ร้าน KKT งานไฟฟ้า and may not be
+reused without the shop's permission:
+
+  - photos and logos in assets/, public/images/, app/icon.png, docs/ and legacy/
+  - the shop's name, contact details and text in data/site.ts
+  - third-party air-conditioner brand logos, which belong to their owners
+
+สัญญาอนุญาต MIT ข้างต้นครอบคลุมเฉพาะซอร์สโค้ด ไม่รวมแบรนด์และเนื้อหาของร้าน
+ซึ่งเป็นของร้าน KKT งานไฟฟ้า ห้ามนำไปใช้ซ้ำโดยไม่ได้รับอนุญาตจากร้าน ได้แก่
+รูปภาพและโลโก้ใน assets/, public/images/, app/icon.png, docs/ และ legacy/
+ชื่อร้าน ข้อมูลติดต่อ และข้อความใน data/site.ts และโลโก้แบรนด์แอร์ของบริษัทอื่น
+ซึ่งเป็นของเจ้าของแบรนด์นั้น ๆ
+
+---
+
+This license covers the source code only. The menu photos, the shop name
+"ฟ้าโฮมเมด / Faa Homemade" and its logo belong to the shop. They are not covered by
+this license and may not be reused.

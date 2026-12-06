@@ -1,0 +1,10 @@
+# Store text files with LF line endings for everyone (Windows, macOS, Linux),
+# so diffs never show whole files changed just because of line endings.
+* text=auto eol=lf
+
+# Binary files: never touch
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
