@@ -9,7 +9,7 @@ import { SMALL_QUERY } from "./query";
 type View = "gallery" | "page" | "list";
 type Line = { id: string; qty: number };
 
-const LINE_URL = "https://lin.ee/dAB6tRn";
+const LINE_URL = "https://lin.ee/xBL7G3q";
 const baht = (n: number) => `฿ ${n.toFixed(2)}`;
 
 /** "ขนมปัง: โฮลวีตฟาร์มเฮาส์" → option group; anything else → plain note. */
