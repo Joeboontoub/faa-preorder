@@ -1,0 +1,16 @@
+# Cloudflare Worker config (ค่าที่ไม่ใช่ความลับ / non-secret values only)
+# ความลับตั้งด้วย / Secrets are set with:
+#   npx wrangler secret put TELEGRAM_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID
+# and are never stored in this repository.
+name = "faa-preorder-notify"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Change these to your own Firebase project and site.
+FIREBASE_PROJECT_ID = "your-firebase-project"
+SITE_URL = "https://your-firebase-project.web.app"
+ALLOWED_ORIGINS = "https://your-firebase-project.web.app,https://your-firebase-project.firebaseapp.com,http://localhost:3000"
+FIRESTORE_API = "https://firestore.googleapis.com"
+TELEGRAM_API = "https://api.telegram.org"

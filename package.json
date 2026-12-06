@@ -1,0 +1,41 @@
+{
+  "name": "faa-preorder",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "images": "node scripts/optimize-images.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run check:docs",
+    "emulators": "npx --yes firebase-tools@15.38.1 emulators:start --only firestore,auth --project demo-faa-preorder",
+    "test:rules": "cd tests && npm test",
+    "test:worker": "cd worker && npm test",
+    "check:docs": "node scripts/check-bilingual.mjs",
+    "emulators:admin": "node scripts/seed-emulator-admin.mjs"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "^6"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
+  }
+}

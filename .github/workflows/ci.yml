@@ -1,0 +1,58 @@
+# Runs on every pull request and on main. The ruleset on main requires the "check-build" job to pass.
+# It lints, type-checks and builds the site, checks the bilingual docs, runs the Firestore security
+# rules tests on the local emulator (never the real database) and the Worker's unit tests.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: this workflow only needs to read the code. It has no secrets and deploys nothing.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned to a full commit SHA (not a tag) so a moved or hijacked tag
+      # cannot change what runs. Dependabot keeps the SHAs up to date.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/package-lock.json
+
+      # The Firestore emulator runs on Java.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: npm ci
+      - run: npm run check # lint + type check + bilingual docs check
+      - run: npm run build # static export to out/
+
+      - name: Firestore rules tests (emulator)
+        working-directory: tests
+        run: |
+          npm ci
+          npm test
+
+      # The message helpers have no dependencies, so no install is needed for these tests.
+      - name: Worker unit tests
+        working-directory: worker
+        run: node --test

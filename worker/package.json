@@ -1,0 +1,14 @@
+{
+  "name": "faa-preorder-notify",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker: sends a Telegram alert for each new pre-order, so the bot token never reaches the browser",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

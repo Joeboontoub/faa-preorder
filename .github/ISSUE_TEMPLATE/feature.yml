@@ -1,0 +1,38 @@
+name: ขอเพิ่มหรือเปลี่ยน / Feature or content request
+description: เพิ่มส่วนใหม่ หรือเปลี่ยนข้อความ รูป หรือลิงก์ / A new section, or new text, photos or links
+title: "Add: <English> / เพิ่ม: <ไทย>"
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        กรอกเป็นภาษาไทยหรืออังกฤษก็ได้ ผู้ดูแลจะเติมอีกภาษาให้
+        Write in Thai or English; the maintainer will add the other language.
+
+        ข้อมูลร้าน (ราคา เวลาเปิด การรับประกัน พื้นที่บริการ) ต้องยืนยันกับเจ้าของร้านก่อนขึ้นเว็บ
+        Shop facts (prices, hours, guarantees, service areas) must be confirmed by the owner before they go live.
+  - type: textarea
+    id: what
+    attributes:
+      label: ต้องการอะไร / What
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ทำไม เพื่อใคร / Why, and for whom
+      description: ช่วยลูกค้าหรือร้านอย่างไร / How it helps customers or the shop
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: เสร็จเมื่อ / Done when
+      placeholder: |
+        - [ ] ...
+  - type: checkboxes
+    id: confirmed
+    attributes:
+      label: ยืนยัน / Confirmation
+      options:
+        - label: ข้อมูลร้านในคำขอนี้ เจ้าของร้านยืนยันแล้ว (หรือไม่มีข้อมูลร้าน) / Any shop facts here are confirmed by the owner (or there are none)
