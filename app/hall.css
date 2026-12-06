@@ -206,10 +206,17 @@
   color: var(--wall);
 }
 
-.h-hint {
+/* Hint and toggle share one row: higher up the hint sat on the 3D captions,
+   and separate absolute boxes overlapped once the hint hit its 12px minimum. */
+.h-controls {
   position: absolute;
-  right: calc(27 * var(--u));
-  bottom: calc(229 * var(--u));
+  right: calc(29 * var(--u));
+  bottom: calc(174 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+}
+.h-hint {
   margin: 0;
   text-align: right;
   font-family: var(--mono);
@@ -221,9 +228,6 @@
 }
 
 .h-toggle {
-  position: absolute;
-  right: calc(29 * var(--u));
-  bottom: calc(174 * var(--u));
   display: flex;
   gap: calc(2 * var(--u));
   padding: calc(2 * var(--u));
@@ -852,7 +856,11 @@
     width: 32px;
     height: 32px;
   }
+  .h-controls {
+    display: contents;
+  }
   .h-hint {
+    position: absolute;
     top: 62px;
     left: 16px;
     right: 16px;
@@ -886,6 +894,7 @@
     height: 44px;
   }
   .h-toggle {
+    position: absolute;
     right: 16px;
     bottom: 30px;
   }
