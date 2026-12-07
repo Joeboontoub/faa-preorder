@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Order } from "@/lib/order-format";
 import OrderCard from "./OrderCard";
+import ShareOrderLink from "./ShareOrderLink";
 
 const ID = /^[A-Za-z0-9]{20}$/;
 
@@ -85,9 +86,12 @@ export default function OrderLookup() {
         {state.status === "ready" &&
           state.orders.map((o) => (
             <OrderCard key={o.id} order={o}>
-              <button onClick={() => forgetOrder(o.id)} className="mt-4 font-mono text-xs text-ink/50 hover:text-ink">
-                ลบออกจากเครื่องนี้
-              </button>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                <ShareOrderLink id={o.id} className="font-mono text-xs text-chip hover:text-ink" />
+                <button onClick={() => forgetOrder(o.id)} className="font-mono text-xs text-ink/50 hover:text-ink">
+                  ลบออกจากเครื่องนี้
+                </button>
+              </div>
             </OrderCard>
           ))}
         {state.status === "ready" && state.missing.length > 0 && (
