@@ -5,6 +5,7 @@ import { categoryLabel, categoryTag, menu, posterOf, type MenuItem } from "@/dat
 import { useReducedMotion, useWebGL } from "../useMotionPrefs";
 import type { HallEngine } from "./engine";
 import { SMALL_QUERY } from "./query";
+import ShareOrderLink from "../orders/ShareOrderLink";
 
 type View = "gallery" | "page" | "list";
 type Line = { id: string; qty: number };
@@ -464,9 +465,11 @@ export default function Hall() {
             <p className="h-done-kicker">ORDER PLACED</p>
             <p className="h-done-code">#{placed.slice(0, 6).toUpperCase()}</p>
             <p>ร้านได้รับออร์เดอร์แล้ว เครื่องนี้จำออร์เดอร์ไว้ให้ ดูสถานะได้ที่หน้าประวัติการสั่ง</p>
+            <p>ถ้าจะดูจากเครื่องอื่น เก็บลิงก์ออร์เดอร์ไว้ เลข #{placed.slice(0, 6).toUpperCase()} ใช้บอกร้าน แต่ใช้ค้นหาไม่ได้</p>
             <a className="h-add h-link-btn" href={`/order?id=${placed}`}>
               ดูสถานะออร์เดอร์ →
             </a>
+            <ShareOrderLink id={placed} className="h-share-btn" />
           </div>
         ) : checkout ? (
           <form className="h-form" onSubmit={submitOrder}>
